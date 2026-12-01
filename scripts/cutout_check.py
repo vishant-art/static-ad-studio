@@ -68,11 +68,16 @@ def main():
     else:
         fa = alpha.load()
         W, H = im.size
+        # Vision softens the mask at the frame edge (alpha ~160 in the outer
+        # column), so look at the outer 3 pixels and count alpha above 100.
+        B, T = 3, 100
+        def hit(xs, ys):
+            return any(fa[x, y] > T for x in xs for y in ys)
         edges = {
-            "top": [fa[x, 0] > 200 for x in range(W)],
-            "bottom": [fa[x, H - 1] > 200 for x in range(W)],
-            "left": [fa[0, y] > 200 for y in range(H)],
-            "right": [fa[W - 1, y] > 200 for y in range(H)],
+            "top": [hit([x], range(0, B)) for x in range(W)],
+            "bottom": [hit([x], range(H - B, H)) for x in range(W)],
+            "left": [hit(range(0, B), [y]) for y in range(H)],
+            "right": [hit(range(W - B, W), [y]) for y in range(H)],
         }
         for name, vals in edges.items():
             run = longest_run(vals)

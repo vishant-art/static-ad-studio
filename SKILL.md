@@ -15,7 +15,7 @@ Hand-built HTML statics have a known failure: they look like a template or "made
 - Someone sends a reference ad and says "make one like this for us".
 - A winning video needs static versions in new layouts.
 
-For choosing which formats to make, see `ad-format-library`. For every line of text on the image, run `plain-english-copy-gate`. For page-level design tells, `ai-design-tells-gate` lists the signs that make design look machine-made.
+For choosing which formats to make, see [ad-format-library](https://github.com/vishant-art/ad-format-library). For every line of text on the image, run [plain-english-copy-gate](https://github.com/vishant-art/plain-english-copy-gate). For page-level design tells, [ai-design-tells-gate](https://github.com/vishant-art/ai-design-tells-gate) lists the signs that make design look machine-made.
 
 ## Inputs you need (ask once, at the start)
 
@@ -60,21 +60,21 @@ Why: a gift-stack ad whose reference had about 5 text pieces came out with about
 ### 4. Check every line of copy
 
 Every headline, label, sticker and pill:
-1. **Sounds like a person.** No "It's not X, it's Y", no rhetorical questions, no stacked one-word sentences ("No mess. No fuss."), no ad-speak like "elevate" or "glow up your routine". Run `plain-english-copy-gate`.
+1. **Sounds like a person.** No "It's not X, it's Y", no rhetorical questions, no stacked one-word sentences ("No mess. No fuss."), no ad-speak like "elevate" or "glow up your routine". Run [plain-english-copy-gate](https://github.com/vishant-art/plain-english-copy-gate).
 2. **Local-language lines** (for example Hinglish): write them the way a real buyer would tell a friend, a little funny, using the exact family or slang words the brand gives you.
 3. **Every fact traces to the live page today:** price, gift, discount, rating, review count. If two pages disagree (two review counts), use the one you can defend and flag it to the brand. Never invent a rating.
 4. **No claims the label or site does not make** ("vegan", "clinically proven", "3 peptides").
 
 ### 5. Prepare the photos
 
-**Cutouts.** Cut products and people out with the free on-device tool (macOS 14+):
+**Cutouts.** Cut products and people out with the free on-device tool (macOS 14 or later only; on Windows or Linux use any background remover, then run the same check):
 
 ```
 swift scripts/lift.swift product_photo.jpg product.png
 python3 scripts/cutout_check.py product.png --target-height 900
 ```
 
-`lift.swift` uses Apple's Vision subject lifting. It keeps the real pixels; nothing is redrawn. `cutout_check.py` (needs `pip install pillow`) reports whether the product runs into the edge of the source photo (a flat cut on a round tube), whether the cutout is big enough for its box in the ad, and how wide the soft fringe is. It also writes a copy on bright green. Open that copy and look at every edge.
+`lift.swift` uses Apple's Vision subject lifting. It keeps the real pixels; nothing is redrawn. `cutout_check.py` (needs Pillow: `python3 -m venv .venv && .venv/bin/pip install pillow`, then run it with `.venv/bin/python`; a plain `pip install` is refused by Homebrew Python) reports whether the product runs into the edge of the source photo (a flat cut on a round tube), whether the cutout is big enough for its box in the ad, and how wide the soft fringe is. It also writes a copy on bright green. Open that copy and look at every edge.
 
 Rules:
 - Cut from the largest, cleanest image you have. An old small cutout with a sliced edge looked cropped next to a whole product and had to be redone.
@@ -86,7 +86,7 @@ Rules:
 
 ### 6. Build the layout in HTML
 
-Start from `examples/template.html` (1080 x 1350, 4:5 feed). It has colour variables, a photo scene, light grain, a product slot with a contact shadow, and a safe-zone guide (add `?guides` to the URL when previewing).
+Start from `examples/template.html` (1080 x 1350, 4:5 feed). It has colour variables, a photo scene, light grain, a product slot with a contact shadow, and a safe-zone guide (add `?guides` to the URL when previewing). `examples/scene.jpg` and `examples/product.png` are plain placeholders so the template renders straight away: `bash scripts/render.sh examples/template.html test.png`. Replace both with real photos.
 
 - Use the brand's real fonts if you have the files. Two typefaces at most.
 - Keep all text and the product inside the safe zone: clear of the top 8%, the bottom 10% and 5% on each side.
@@ -130,7 +130,7 @@ State a score out of 10 and the remaining honest flaws. Do not ask the person "i
 
 - Save the 1080 file for Meta and the 2x master.
 - View in a browser at fit-to-window. A high-density screen at "actual size" shows a crop and misleads.
-- Upload to Meta only after the brand approves. Create the ad paused, in the ad set where statics already sell, with the Advantage+ AI creative features off (see `meta-ad-hygiene`).
+- Upload to Meta only after the brand approves. Create the ad paused, in the ad set where statics already sell, with the Advantage+ AI creative features off (see [meta-ad-hygiene](https://github.com/vishant-art/meta-ad-hygiene)).
 
 ## Optional: AI layout tools
 

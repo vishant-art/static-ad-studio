@@ -16,8 +16,14 @@ if [[ -z "${CHROME:-}" ]]; then
   done
 fi
 [[ -n "${CHROME:-}" ]] || { echo "Chrome not found; set CHROME=/path/to/chrome"; exit 1; }
+[[ -f "$HTML" ]] || { echo "No such file: $HTML"; exit 1; }
 ABS="$(cd "$(dirname "$HTML")" && pwd)/$(basename "$HTML")"
+LOG="$(mktemp)"; rm -f "$OUT"
 "$CHROME" --headless=new --disable-gpu --hide-scrollbars --default-background-color=00000000 \
   --force-device-scale-factor="$SCALE" --window-size="${W},${H}" \
-  --virtual-time-budget=3000 --screenshot="$OUT" "file://$ABS" >/dev/null 2>&1
+  --virtual-time-budget=3000 --screenshot="$OUT" "file://$ABS" >"$LOG" 2>&1 || true
+if [[ ! -s "$OUT" ]]; then
+  echo "Chrome did not write $OUT. Its output:"; tail -20 "$LOG"; rm -f "$LOG"; exit 1
+fi
+rm -f "$LOG"
 echo "saved $OUT (${W}x${H} at ${SCALE}x)"
