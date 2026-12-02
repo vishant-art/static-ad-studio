@@ -39,7 +39,7 @@ Make one ad at a time. Finish and check it, then start the next.
 
 ### 2. Choose the reference first, then write the brief from it
 
-Reference order: (1) the founder's own reference screenshots, (2) the brand's reference board, (3) the brand's own winning ads, (4) a live ad found in the Ad Library (see `competitor-ad-research`). Only if none fits, pick a layout from `references/layouts.md` and then find one live ad in that layout.
+Reference order: (1) the founder's own reference screenshots, (2) the brand's reference board, (3) the brand's own winning ads, (4) a live ad found in the Ad Library (see [`competitor-ad-research`](https://github.com/vishant-art/competitor-ad-research)). Only if none fits, pick a layout from `references/layouts.md` and then find one live ad in that layout.
 
 Then list the reference's elements one by one: background, product arrangement, small tag, headline lines, sub line, pill or button, logo position, text count. The brief keeps all of them and swaps in only this brand's product, words and offer.
 

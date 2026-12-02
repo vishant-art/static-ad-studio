@@ -14,7 +14,7 @@ Start a new Claude Code session and the skill loads. To use it in one project on
 
 ## Needs
 
-- Google Chrome or Chromium (renders the ad HTML to PNG).
+- Google Chrome or Chromium (renders the ad HTML to PNG). If it is not in the usual place, set `CHROME=/path/to/chrome`.
 - For cutouts: macOS 14 or later (`scripts/lift.swift` uses Apple's on-device subject lifting). On Windows or Linux, use any background remover instead.
 - For the cutout check: Python 3 with Pillow (`python3 -m venv .venv && .venv/bin/pip install pillow`).
 - Your own product and customer photos. The skill does not invent people or products.
